@@ -6,13 +6,7 @@ Il installe une commande, `/setup-foucauld-harness`, qui prépare ton projet pou
 
 ## Installation
 
-Prérequis : Claude Code, `git`, le CLI GitHub `gh` connecté (`gh auth login`), et un accès en lecture à ce dépôt privé.
-
-Le dépôt est privé : Claude Code le clone avec tes identifiants git. Une fois, configure `gh` comme gestionnaire d'identifiants :
-
-```bash
-gh auth setup-git
-```
+Prérequis : Claude Code, `git` et le CLI GitHub `gh` connecté (`gh auth login`). Les skills Pocock créent et lisent les tickets avec `gh`.
 
 Ajoute la marketplace officielle d'Anthropic, qui fournit `mattpocock-skills`. Sans elle, la dépendance ne s'installe pas et le plugin ne se charge pas. Si elle est déjà ajoutée, la commande ne change rien :
 
