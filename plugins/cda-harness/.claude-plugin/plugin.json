@@ -1,0 +1,10 @@
+{
+  "name": "cda-harness",
+  "version": "0.1.0",
+  "description": "Scaffolds a CDA + ECODEV project (certification matrix, coding standards, eco-design docs, templates, CI) for mattpocock-skills.",
+  "author": { "name": "foucauldlecuyer" },
+  "repository": "https://github.com/foucauldlecuyer/cda-harness",
+  "license": "MIT",
+  "keywords": ["simplon", "cda", "ecodev", "certification", "mattpocock-skills"],
+  "dependencies": ["mattpocock-skills@claude-plugins-official"]
+}

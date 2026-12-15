@@ -1,0 +1,15 @@
+{
+  "name": "foucauld-cda",
+  "owner": { "name": "foucauldlecuyer" },
+  "metadata": {
+    "description": "Claude Code harness for Simplon learners preparing the CDA title (RNCP 37873) with the ECODEV eco-design option."
+  },
+  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official"],
+  "plugins": [
+    {
+      "name": "cda-harness",
+      "source": "./plugins/cda-harness",
+      "description": "Scaffolds a CDA + ECODEV project so mattpocock-skills produce the evidence the dossier projet needs."
+    }
+  ]
+}

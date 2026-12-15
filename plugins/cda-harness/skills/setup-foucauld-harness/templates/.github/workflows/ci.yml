@@ -1,0 +1,127 @@
+# CI skeleton from cda-harness. Each job proves CDA/ECODEV criteria (see docs/certification.md).
+# Job names are the contract cited in CODING_STANDARDS.md: keep them when adapting commands.
+# A job stays red until the matching script exists: the red jobs list what is left to wire.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # CP11: code quality tools; CP10 security watch on dependencies.
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: {{CMD_LINT}}
+      - run: {{CMD_FORMAT}}
+      - run: {{CMD_TYPECHECK}}
+      - run: {{CMD_AUDIT}}
+
+  # CP3, CP8, CP9: unit, integration and security tests with coverage thresholds.
+  # CP7: the test database is rebuilt from migrations and seed, proving it can be restored.
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://app:app@localhost:5432/app_test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: {{CMD_DB_RESET}}
+      - run: {{CMD_TEST}}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 14
+
+  # CP2: regulation (accessibility, WCAG 2.1 AA) on the built app.
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: {{CMD_BUILD}}
+      - run: {{CMD_A11Y}}
+
+  # C5: automated environmental measurement, triggered by push, PR and release.
+  # Fails when a journey exceeds docs/eco/budget-environnemental.md.
+  eco:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: {{CMD_BUILD}}
+      - run: {{CMD_ECO}}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: eco-report
+          path: reports/eco/
+          retention-days: 90
+
+  # CP11: the automation server builds the deliverable.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: {{CMD_BUILD}}
+
+  # CP10, CP11: scripted deployment, only from main once every check is green.
+  # Procedure: docs/deploiement.md. Secrets live in the repository settings, never here.
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [quality, test, a11y, eco, build]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+      - run: {{CMD_DEPLOY}}
