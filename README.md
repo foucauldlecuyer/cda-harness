@@ -14,7 +14,13 @@ Le dépôt est privé : Claude Code le clone avec tes identifiants git. Une fois
 gh auth setup-git
 ```
 
-Ajoute la marketplace, puis installe le plugin. `mattpocock-skills` s'installe avec lui, comme dépendance :
+Ajoute la marketplace officielle d'Anthropic, qui fournit `mattpocock-skills`. Sans elle, la dépendance ne s'installe pas et le plugin ne se charge pas. Si elle est déjà ajoutée, la commande ne change rien :
+
+```bash
+claude plugin marketplace add anthropics/claude-plugins-official
+```
+
+Ajoute la marketplace de ce dépôt, puis installe le plugin. `mattpocock-skills` s'installe avec lui, comme dépendance :
 
 ```bash
 claude plugin marketplace add foucauldlecuyer/cda-harness
