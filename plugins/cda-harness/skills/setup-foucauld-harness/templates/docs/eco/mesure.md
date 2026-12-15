@@ -12,7 +12,7 @@
 | Périodicité | À chaque push sur `main` et chaque PR, plus une mesure hebdomadaire |
 | Déclencheurs automatiques | Push, PR, publication d'une version (job CI `eco`) |
 
-Commande locale : `{{CMD_ECO}}`. Le rapport est conservé comme artefact du job `eco`.
+Commande locale : {{CMD_ECO}}. Le rapport est conservé comme artefact du job `eco`.
 
 ## Résultats
 

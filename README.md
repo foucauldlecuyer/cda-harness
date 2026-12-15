@@ -30,19 +30,29 @@ Redémarre Claude Code, ouvre le dossier de ton projet (vide ou débutant), puis
 /setup-foucauld-harness
 ```
 
-Si une autre commande porte déjà ce nom, utilise la forme complète `/cda-harness:setup-foucauld-harness`. Le setup te pose au plus trois questions (nom, pile, dépôt GitHub) et ne remplace aucun fichier existant sans ton accord.
+Si une autre commande porte déjà ce nom, utilise la forme complète `/cda-harness:setup-foucauld-harness`. Le setup te demande au plus le nom du projet et le dépôt GitHub. Il ne remplace aucun fichier existant sans ton accord.
 
-Pour commencer ton projet :
+### Partir du besoin, pas de la stack
 
-```text
-/mattpocock-skills:grill-with-docs
-```
+Le harnais démarre **sans stack**. Le choix de la stack est une décision de conception : il découle du besoin métier. Dans un dossier neuf, le setup écrit donc les règles de la certification, mais il laisse l'outillage marqué « à définir avec la stack ». Il n'écrit pas encore la CI.
 
-ou, pour un projet à cartographier avant de le découper en tickets :
+1. Cartographie le projet à partir du besoin :
 
-```text
-/mattpocock-skills:wayfinder
-```
+   ```text
+   /mattpocock-skills:wayfinder
+   ```
+
+   Pour un périmètre déjà petit et clair, utilise plutôt `/mattpocock-skills:grill-with-docs`.
+
+2. Le grilling fait émerger la stack. Elle est consignée dans un ADR de `docs/adr/`, avec ses critères : besoins, architecture et sécurité (CP6), impact environnemental (C2, C3), hébergement, compétences.
+
+3. Relance le setup. Il lit l'ADR et remplace uniquement les mentions « à définir avec la stack ». Il écrit ensuite la CI pour ta stack :
+
+   ```text
+   /cda-harness:setup-foucauld-harness
+   ```
+
+Un projet qui a déjà une stack (un `package.json`, un `pom.xml`…) est complété en une seule passe.
 
 Mise à jour du harnais :
 
@@ -60,7 +70,7 @@ claude plugin update cda-harness@foucauld-cda
 flowchart LR
     A["① Sources officielles<br/>REAC, RE CDA, référentiel ECODEV,<br/>trame du dossier<br/><i>lues une fois</i>"]
     B["② Règles du dépôt<br/>docs/certification.md, CODING_STANDARDS.md,<br/>docs/eco/, modèles de ticket et de PR<br/><i>préremplies par le setup, à toi d'ajuster</i>"]
-    C["③ Boucle Pocock<br/>grill-with-docs → to-spec → to-tickets<br/>→ implement (tdd, code-review) → pr"]
+    C["③ Boucle Pocock<br/>wayfinder ou grill-with-docs (dont l'ADR de stack)<br/>→ to-spec → to-tickets<br/>→ implement (tdd, code-review) → pr"]
     D["④ Garde-fous CI<br/>lint, types, tests et couverture,<br/>audit, accessibilité, mesure éco, build, déploiement"]
     E["⑤ Traces<br/>tickets, ADR, PR avec preuves,<br/>jeu d'essai, veille, rapports CI et éco"]
     F["⑥ Livrables d'examen<br/>dossier projet 40–60 p., diaporama,<br/>rapport et soutenance ECODEV"]
@@ -82,7 +92,7 @@ Seul le bloc ② dépend de chaque apprenant. Le setup en préremplit l'essentie
 | `docs/conception/`, `docs/plan-de-tests.md`, `docs/deploiement.md` | Emplacements des maquettes, MCD, diagrammes, jeu d'essai, procédure | toi, le dossier |
 | `docs/veille/`, `docs/adr/`, `GLOSSARY.md` | Emplacements remplis par `/research`, `/grill-with-docs`, `/domain-modeling` | les skills Pocock |
 | `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | Section « Certification evidence » : compétences, pratique éco, extrait de code, capture, test décisif, jeu d'essai | toi, les relecteurs |
-| `.github/workflows/ci.yml` | Squelette de CI : un job par critère vérifiable | GitHub Actions |
+| `.github/workflows/ci.yml` | Squelette de CI : un job par critère vérifiable. Écrit au second passage, une fois la stack choisie | GitHub Actions |
 
 Pourquoi ces emplacements : `/code-review` inclut d'office `CODING_STANDARDS.md` ; `/tdd` ne lit que `GLOSSARY.md` et les ADR, d'où le renvoi dans `CLAUDE.md`. Ce qu'un outil peut vérifier est vérifié en CI plutôt que par une consigne.
 
@@ -103,7 +113,7 @@ plugins/cda-harness/
 ├── .claude-plugin/plugin.json         plugin "cda-harness", dépend de mattpocock-skills
 └── skills/setup-foucauld-harness/
     ├── SKILL.md                       étapes du setup
-    ├── stacks.md                      placeholders et commandes par pile
+    ├── stacks.md                      placeholders, valeurs neutres et commandes par stack
     └── templates/                     fichiers écrits dans ton projet
 ```
 

@@ -1,4 +1,4 @@
-# Placeholders and stack defaults
+# Placeholders and stack values
 
 Every `{{UPPER_CASE}}` placeholder in `templates/` is replaced before writing; GitHub `${{ … }}` expressions stay as they are. A placeholder left in a written file is a bug.
 
@@ -8,27 +8,36 @@ Every `{{UPPER_CASE}}` placeholder in `templates/` is replaced before writing; G
 |---|---|
 | `{{PROJECT_NAME}}` | The project name the learner confirmed |
 | `{{GITHUB_REPO}}` | `owner/name`, or `à créer` when the repo does not exist yet |
-| `{{STACK}}` | One line: languages, frameworks, database (e.g. `TypeScript, React, Express, PostgreSQL`) |
 
 ## Stack placeholders
 
-Defaults for a Node.js / TypeScript stack. Each command is an npm script the learner's first tickets will create; the CI stays red on a job until its script exists.
+While the stack is open, each placeholder takes its **neutral value**. The stack pass finds these exact strings and replaces them, so keep them verbatim.
 
-| Placeholder | Node.js / TypeScript default |
-|---|---|
-| `{{NAMING_FUNCTIONS}}` | camelCase, verbe pour une action |
-| `{{NAMING_FILES}}` | kebab-case, composants en PascalCase |
-| `{{DOC_FORMAT}}` | TSDoc |
-| `{{CMD_LINT}}` | `npm run lint` |
-| `{{CMD_FORMAT}}` | `npm run format:check` |
-| `{{CMD_TYPECHECK}}` | `npm run typecheck` |
-| `{{CMD_AUDIT}}` | `npm audit --audit-level=high` |
-| `{{CMD_DB_RESET}}` | `npm run db:reset` |
-| `{{CMD_TEST}}` | `npm run test:coverage` |
-| `{{CMD_A11Y}}` | `npm run test:a11y` |
-| `{{CMD_ECO}}` | `npm run eco` |
-| `{{CMD_BUILD}}` | `npm run build` |
-| `{{CMD_DEPLOY}}` | `npm run deploy` |
+The Node.js / TypeScript column is one possible set of values, for a stack decided that way. Each command is a script the learner's tickets will create; a CI job stays red until its script exists.
+
+| Placeholder | Neutral value | Node.js / TypeScript |
+|---|---|---|
+| `{{STACK}}` | `à définir (voir CLAUDE.md, section Stack)` | One line from the ADR, e.g. `TypeScript, React, Express, PostgreSQL` |
+| `{{STACK_STATUS}}` | the paragraph below | `{{STACK}}, décidée dans <path of the stack ADR>.` |
+| `{{NAMING_FUNCTIONS}}` | `_à définir avec la stack_` | camelCase, verbe pour une action |
+| `{{NAMING_FILES}}` | `_à définir avec la stack_` | kebab-case, composants en PascalCase |
+| `{{DOC_FORMAT}}` | `à définir avec la stack` | TSDoc |
+| `{{CMD_LINT}}` | `_à définir avec la stack_` | `npm run lint` |
+| `{{CMD_FORMAT}}` | `_à définir avec la stack_` | `npm run format:check` |
+| `{{CMD_TYPECHECK}}` | `_à définir avec la stack_` | `npm run typecheck` |
+| `{{CMD_AUDIT}}` | `_à définir avec la stack_` | `npm audit --audit-level=high` |
+| `{{CMD_DB_RESET}}` | `_à définir avec la stack_` | `npm run db:reset` |
+| `{{CMD_TEST}}` | `_à définir avec la stack_` | `npm run test:coverage` |
+| `{{CMD_A11Y}}` | `_à définir avec la stack_` | `npm run test:a11y` |
+| `{{CMD_ECO}}` | `_à définir avec la stack_` | `npm run eco` |
+| `{{CMD_BUILD}}` | `_à définir avec la stack_` | `npm run build` |
+| `{{CMD_DEPLOY}}` | `_à définir avec la stack_` | `npm run deploy` |
+
+In `.github/workflows/ci.yml`, a command goes in bare, without its backticks.
+
+Neutral value of `{{STACK_STATUS}}`, verbatim:
+
+> Aucune stack n'est choisie. Elle émerge du besoin métier pendant `/mattpocock-skills:wayfinder` ou `/mattpocock-skills:grill-with-docs`, et se décide dans un ADR qui cite ses critères : besoins, architecture et sécurité (CP6), impact environnemental (C2, C3), hébergement, compétences de l'équipe. Une fois l'ADR écrit, relance `/cda-harness:setup-foucauld-harness` pour compléter l'outillage et la CI.
 
 Tool suggestions to record in `docs/eco/mesure.md` and `docs/plan-de-tests.md` only once the learner picks them: Vitest or Jest with coverage thresholds; Playwright with `@axe-core/playwright` or `pa11y-ci` for `test:a11y`; `ecoindex-cli` or Lighthouse CI with `lighthouse-plugin-ecoindex` for `eco`.
 

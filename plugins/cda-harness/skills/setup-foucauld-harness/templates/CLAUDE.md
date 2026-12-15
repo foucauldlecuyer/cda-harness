@@ -10,6 +10,10 @@ Projet de titre CDA (Concepteur Développeur d'Applications, RNCP 37873) avec l'
 - **Veille** : `docs/veille/`, où `/research` enregistre ses notes.
 - **Conception** : `docs/conception/` (maquettes, MCD, diagrammes) et `docs/plan-de-tests.md`.
 
+## Stack
+
+{{STACK_STATUS}}
+
 ## Preuves
 
 Chaque ticket et chaque PR se termine par une section `## Certification evidence` au format de `docs/certification.md` : compétences visées, pratique éco, preuves pour le dossier.
